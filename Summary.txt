@@ -1,0 +1,56 @@
+-------------------------------------------------
+Project Summary:
+-------------------------------------------------
+
+This project was completed as part of the Data 
+Engineering Internship at Celebal Technologies, 
+focusing on Azure cloud fundamentals and data 
+pipeline orchestration using Azure Data Factory (ADF).
+
+The objective was to design and implement a complete 
+data pipeline that reads a CSV file from Azure Blob 
+Storage, validates its existence, and copies it to a 
+destination location -- simulating a real-world data 
+ingestion workflow used in enterprise data engineering.
+
+The implementation began with setting up the foundational 
+Azure infrastructure: a Resource Group to logically 
+organize all resources, followed by a Storage Account 
+with a Blob Container to host the source dataset (a 
+Superstore sales dataset sourced from Kaggle).
+
+An Azure Data Factory instance was then provisioned to 
+orchestrate the pipeline. A Linked Service was configured 
+to establish secure connectivity between ADF and the 
+Blob Storage account. Two datasets were created -- one 
+representing the source CSV file and another representing 
+the destination path -- enabling ADF to read from and 
+write to Blob Storage.
+
+The pipeline itself consists of two chained activities: 
+a Get Metadata activity that verifies the existence of 
+the source file before proceeding, and a Copy Data 
+activity that performs the actual file transfer from the 
+source to the destination folder. This design reflects a 
+common best practice in data engineering, where metadata 
+validation precedes data movement to prevent pipeline 
+failures caused by missing or inaccessible source files.
+
+The pipeline was tested using ADF's Debug feature, and 
+both activities completed successfully, confirming that 
+the end-to-end data flow -- from Blob Storage through ADF 
+to the destination -- was working as intended.
+
+Finally, IAM (Identity and Access Management) roles, 
+specifically Reader and Contributor, were assigned to 
+the Data Factory's managed identity on the Storage 
+Account. This step ensured that ADF had the appropriate, 
+least-privilege permissions required to access and 
+manipulate data within the storage account, aligning 
+with Azure security best practices.
+
+Overall, this project provided hands-on experience with 
+core Azure services -- Resource Groups, Storage Accounts, 
+Blob Storage, and Azure Data Factory -- and demonstrated 
+a practical understanding of building, executing, and 
+securing cloud-based data pipelines.
